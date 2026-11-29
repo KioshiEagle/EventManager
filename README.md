@@ -1,9 +1,72 @@
 # EventManager — Agenda Unifié Lorraine
 
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-%E2%89%A51.27-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Beautiful Soup](https://img.shields.io/badge/scraping-Beautiful%20Soup%204-4B8BBE)](https://www.crummy.com/software/BeautifulSoup/)
+[![Sources](https://img.shields.io/badge/sources-9%20agendas-2ECC71)](#sources-supportées)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-yellow.svg)](LICENSE)
+[![Région](https://img.shields.io/badge/r%C3%A9gion-Nancy%20%2F%20Lorraine-E74C3C)](#sources-supportées)
+
+> Un seul écran pour tous les événements étudiants, scientifiques et entrepreneuriaux
+> de Nancy et de la Lorraine.
+
 Application [Streamlit](https://streamlit.io/) qui agrège les événements de plusieurs
 agendas de Nancy / Lorraine (université, entrepreneuriat, culture, tech) dans une
 seule interface de tri. On scanne les sources, on parcourt les cartes d'événements,
 on garde ou on jette, et on exporte vers Google Agenda en un clic.
+
+![Vue d'ensemble : barre de scan, onglets de tri et filtre par source](docs/screenshots/apercu.png)
+
+## Aperçu
+
+**Onglet « À Trier »** : les événements sont affichés en grille de deux colonnes,
+triés par date. Sous chaque carte, *Passer* l'envoie à la poubelle et
+*Google Agenda* ouvre un événement pré-rempli.
+
+![Cartes d'événements de plusieurs sources (LORIA, ENACT, Sciences & Société)](docs/screenshots/cartes.png)
+
+### Lire une carte
+
+![Détail d'une carte événement](docs/screenshots/carte.png)
+
+| Élément | Signification |
+|---|---|
+| **Étiquette de type** (en haut à gauche, ex. `EXPOSITION`) | Nature de l'événement. Pour Factuel, elle reprend la catégorie du site (exposition, conférence, atelier…) ; pour les autres sources, elle est fixée par le scraper (`CONFÉRENCE`, `ENTREPRENEURIAT`, `RECHERCHE`…). |
+| **Badge de source** (en haut à droite, ex. `FACTUEL`) | Le site d'où vient l'événement, avec une couleur par source (voir ci-dessous). |
+| **Liseré coloré** (bord gauche) | Couleur du type pour Factuel, couleur de la source pour les autres. |
+| 📍 | Lieu (vide si le site ne le donne pas). |
+| 📅 | Date normalisée `JJ/MM/AAAA`, avec l'horaire `HHhMM - HHhMM` quand il est connu. |
+| 🎫 *Sur réservation* | L'événement demande une inscription. |
+| Image | Visuel de l'événement ; à défaut, le logo de la source ou une icône 📅. |
+
+#### Couleurs des badges de source
+
+| Badge | Source |
+|---|---|
+| ![](https://img.shields.io/badge/-FACTUEL-e74c3c) | Factuel — agenda de l'Université de Lorraine |
+| ![](https://img.shields.io/badge/-PEPITE-8e44ad) | Pépite PEEL — entrepreneuriat étudiant |
+| ![](https://img.shields.io/badge/-SCIENCES-16a085) | Conférences Sciences & Société |
+| ![](https://img.shields.io/badge/-MEETUP-F64060) | Meetup (Nancy) |
+| ![](https://img.shields.io/badge/-ALS-2c3e50) | Académie Lorraine des Sciences |
+| ![](https://img.shields.io/badge/-MUSEUM-00A896) | Muséum-Aquarium de Nancy |
+| ![](https://img.shields.io/badge/-MEDEF-154360) | MEDEF Meurthe-et-Moselle |
+| ![](https://img.shields.io/badge/-LORIA-6C3483) | LORIA (laboratoire de recherche) |
+| ![](https://img.shields.io/badge/-ENACT-D35400) | Cluster IA ENACT |
+
+#### Couleurs des types (Factuel)
+
+| Type | Couleur |
+|---|---|
+| Exposition | ![](https://img.shields.io/badge/-EXPOSITION-FFAD33) |
+| Concert, spectacle | ![](https://img.shields.io/badge/-CONCERT%20%2F%20SPECTACLE-E74C3C) |
+| Conférence, séminaire | ![](https://img.shields.io/badge/-CONF%C3%89RENCE%20%2F%20S%C3%89MINAIRE-3498DB) |
+| Atelier | ![](https://img.shields.io/badge/-ATELIER-2ECC71) |
+| Sport, formation | ![](https://img.shields.io/badge/-SPORT%20%2F%20FORMATION-9B59B6) |
+| Afterwork | ![](https://img.shields.io/badge/-AFTERWORK-E67E22) |
+| Autre | ![](https://img.shields.io/badge/-AUTRE-95A5A6) |
+
+> Captures réalisées avec de vrais événements scannés le 29/11/2026. Les images
+> affichées dans les cartes appartiennent aux sites sources.
 
 ## Fonctionnalités
 
@@ -85,5 +148,8 @@ chaque scan sans interrompre les autres sources.
 - Meetup : les horaires renvoyés par l'API sont traités comme de l'UTC puis
   convertis en `Europe/Paris` (contournement d'une incohérence de fuseau).
 - Pas de tests automatisés à ce stade.
-</content>
-</invoke>
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE). Outil à usage personnel : respecter les
+conditions d'utilisation des sites sources.
